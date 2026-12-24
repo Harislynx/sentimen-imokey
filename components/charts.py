@@ -611,7 +611,7 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
 
         st.pyplot(
             fig,
-            use_container_width=True
+            clear_figure=False
         )
 
     plt.close(fig)
