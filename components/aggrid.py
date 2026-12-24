@@ -12,6 +12,7 @@ from st_aggrid import AgGrid, GridOptionsBuilder
 # ======================================================
 def tampilkan_tabel(df, height=400, key=None, compact=False, auto_height=True):
 
+    df = df.copy()
     if key is None:
         key = f"grid_{abs(hash(tuple(df.columns)))}_{len(df)}"
     gb = GridOptionsBuilder.from_dataframe(df)
