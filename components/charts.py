@@ -1,3 +1,6 @@
+import matplotlib
+matplotlib.use("Agg")
+
 import streamlit as st
 import pandas as pd
 import altair as alt
@@ -608,10 +611,10 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
     )
 
     with st.container(key=container_key):
-
         st.pyplot(
             fig,
-            clear_figure=False
+            clear_figure=False,
+            use_container_width=True
         )
 
     plt.close(fig)
