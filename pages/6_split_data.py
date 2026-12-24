@@ -466,6 +466,4 @@ with tab5:
     ↓
     Training Model
     ↓
-    Prediksi
-    ↓
     Evaluasi""")
