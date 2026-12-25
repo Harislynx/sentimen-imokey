@@ -612,8 +612,6 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
 
     with st.container(key=container_key):
 
-        st.write("TES ISI CONTAINER")
-
         import io
 
         buffer = io.BytesIO()
@@ -624,10 +622,9 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
             bbox_inches="tight"
         )
         buffer.seek(0)
-        st.write("UKURAN PNG:", len(buffer.getvalue()))
         st.image(
-            buffer,
+            buffer.getvalue(),
             use_container_width=True
         )
 
-    plt.close(fig)
+        plt.close(fig)
