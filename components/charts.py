@@ -503,6 +503,7 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
         figsize=(4.0, 4.0),
         dpi=100
     )
+    st.write("FIGURE BERHASIL DIBUAT")
 
     # --------------------------------------------------
     # Warna IMOKEY
@@ -529,6 +530,7 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
         colorbar=False,
         values_format="d"
     )
+    st.write("CONFUSION MATRIX SELESAI DIPLOT")
 
     # --------------------------------------------------
     # Judul
