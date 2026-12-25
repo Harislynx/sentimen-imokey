@@ -14,7 +14,7 @@ REQUIRED_COLUMN = "review"
 # HEADER
 # =====================================================
 
-st.title("🧹 Cleaning Data")
+st.title("Cleaning Data")
 st.caption(
     "Membersihkan data ulasan dari karakter dan informasi "
     "yang tidak diperlukan sebelum proses preprocessing.")
@@ -73,7 +73,7 @@ if previous_signature != dataset_signature:
 # PREVIEW DATASET
 # =====================================================
 
-st.subheader("📑 Preview Dataset")
+st.subheader("Preview Dataset")
 tampilkan_tabel(dc, height=420, key="cleaning_dataset_raw")
 st.divider()
 
@@ -232,12 +232,12 @@ info = st.session_state["cleaning_info"]
 # =====================================================
 
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-    "📑 Memilih Kolom",
-    "❌ Hapus NaN",
-    "🧹 Cleaning Teks",
-    "🔤 Case Folding",
-    "🗑️ Hapus Duplikat",
-    "✅ Hasil Akhir"])
+    "Memilih Kolom",
+    "Hapus NaN",
+    "Cleaning Teks",
+    "Case Folding",
+    "Hapus Duplikat",
+    "Hasil Akhir"])
 
 
 # =====================================================
@@ -245,7 +245,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # =====================================================
 
 with tab1:
-    st.subheader("📑 Memilih Kolom")
+    st.subheader("Memilih Kolom")
     st.markdown("""
     Tahap ini memilih kolom **review** dari dataset.
     Kolom tersebut berisi ulasan pengguna yang akan
@@ -260,7 +260,7 @@ with tab1:
 # =====================================================
 
 with tab2:
-    st.subheader("❌ Menghapus Nilai Kosong")
+    st.subheader("Menghapus Nilai Kosong")
     st.markdown("""
     Data yang memiliki nilai kosong pada kolom ulasan
     dihapus agar seluruh data yang digunakan pada tahap
@@ -280,7 +280,7 @@ with tab2:
 # =====================================================
 
 with tab3:
-    st.subheader("🧹 Membersihkan Karakter dan Format Teks")
+    st.subheader("Membersihkan Karakter dan Format Teks")
     st.markdown("""
     Proses cleaning dilakukan untuk menghilangkan
     karakter atau informasi yang tidak diperlukan.
@@ -303,7 +303,7 @@ with tab3:
 # =====================================================
 
 with tab4:
-    st.subheader("🔤 Case Folding")
+    st.subheader("Case Folding")
     st.markdown("""
     Case Folding mengubah seluruh huruf menjadi
     **lowercase** agar penulisan kata menjadi konsisten.""")
@@ -318,7 +318,7 @@ with tab4:
 # =====================================================
 
 with tab5:
-    st.subheader("🗑️ Menghapus Data Duplikat")
+    st.subheader("Menghapus Data Duplikat")
     st.markdown("""
     Data dengan isi ulasan yang sama dihapus agar
     satu ulasan tidak muncul lebih dari satu kali
@@ -338,7 +338,7 @@ with tab5:
 # =====================================================
 
 with tab6:
-    st.subheader("✅ Hasil Cleaning")
+    st.subheader("Hasil Cleaning")
     st.markdown("""
     Seluruh ulasan telah melalui proses cleaning
     dan siap digunakan pada tahap **Preprocessing**.""")
