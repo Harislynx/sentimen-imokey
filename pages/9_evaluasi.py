@@ -241,12 +241,8 @@ with tab2:
             ↓
     Perbandingan dengan Label Asli
             ↓
-    Accuracy
-    Precision
-    Recall
-    F1-Score
-            ↓
     Confusion Matrix
+            ↓
     Classification Report
             ↓
     Ranking Model""", language="text")
@@ -312,7 +308,7 @@ with tab3:
 
     algoritma_cm = st.selectbox("Pilih Model", list(confusion_data.keys()), key="pilih_confusion")
     cm = confusion_data[algoritma_cm]
-    tampilkan_confusion_matrix_chart(cm, algoritma_cm)
+    #tampilkan_confusion_matrix_chart(cm, algoritma_cm)
     st.markdown("---")
 
     # =================================================
