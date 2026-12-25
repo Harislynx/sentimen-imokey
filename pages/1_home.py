@@ -40,7 +40,7 @@ for key, value in session_keys.items():
 # Header
 # ======================================================
 
-st.title("📊 Analisis Sentimen Ulasan Shopee pada Brand IMOKEY")
+st.title(" Analisis Sentimen Ulasan Shopee pada Brand IMOKEY")
 
 st.markdown("""
 Aplikasi ini merupakan implementasi dari penelitian skripsi yang bertujuan
@@ -59,7 +59,7 @@ Algoritma yang digunakan meliputi:
 # Tujuan
 # ======================================================
 
-st.markdown("## 🎯 Tujuan Implementasi")
+st.markdown("## Tujuan Implementasi")
 
 st.markdown("""
 Implementasi ini dibuat untuk:
@@ -76,19 +76,19 @@ Implementasi ini dibuat untuk:
 # Alur Sistem
 # ======================================================
 
-st.markdown("## ⚙️ Alur Implementasi")
+st.markdown("## Alur Implementasi")
 
 st.markdown("""
 
-1. 📂 **Upload Dataset**
-2. 🧹 **Cleaning Data**
-3. ⚙️ **Preprocessing**
-4. 🏷️ **Labeling Sentimen**
-5. ✂️ **Split Data**
-6. 📊 **TF-IDF**
-7. 🧠 **Training Model**
-8. 📊 **Evaluasi Model**
-9. 🧪 **Testing Model**
+1. **Upload Dataset**
+2. **Cleaning Data**
+3. **Preprocessing**
+4. **Labeling Sentimen**
+5. **Split Data**
+6. **TF-IDF**
+7. **Training Model**
+8. **Evaluasi Model**
+9. **Testing Model**
 
 """)
 
@@ -96,7 +96,7 @@ st.markdown("""
 # Metrik Evaluasi
 # ======================================================
 
-st.markdown("## 📈 Metrik Evaluasi")
+st.markdown("## Metrik Evaluasi")
 
 col1, col2 = st.columns(2)
 
@@ -115,7 +115,7 @@ with col1:
 # Petunjuk Penggunaan
 # ======================================================
 
-st.markdown("## 📖 Petunjuk Penggunaan")
+st.markdown("## Petunjuk Penggunaan")
 
 st.info("""
 1. Mulailah dari menu **Upload Dataset**.
