@@ -516,7 +516,8 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
             "#4151E6"
         ]
     )
-
+    
+    cm = cm.astype(int)
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
         display_labels=["Negative", "Positive"]
