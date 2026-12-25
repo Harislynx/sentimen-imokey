@@ -309,7 +309,6 @@ def tampilkan_tabel(df, height=400, key=None, compact=False, auto_height=True):
     if "Ranking" in df.columns:
         gb.configure_column(
             "Ranking",
-            flex=1,
             minWidth=140,
             wrapText=True,
             autoHeight=True,
