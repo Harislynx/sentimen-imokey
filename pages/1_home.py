@@ -6,7 +6,6 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Analisis Sentimen Ulasan Shopee Brand IMOKEY",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
