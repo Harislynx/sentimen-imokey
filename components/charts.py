@@ -494,6 +494,7 @@ def tampilkan_grafik_evaluasi(
         )
 
 def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
+    st.write("FUNGSI CONFUSION MATRIX TERPANGGIL")
     """
     Menampilkan grafik Confusion Matrix.
     """
