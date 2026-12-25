@@ -516,7 +516,6 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
             "#4151E6"
         ]
     )
-    
     cm = cm.astype(int)
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
@@ -612,11 +611,23 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
     )
 
     with st.container(key=container_key):
-        st.pyplot(
-            fig,
-            clear_figure=False,
+
+        st.write("TES ISI CONTAINER")
+
+        import io
+
+        buffer = io.BytesIO()
+        fig.savefig(
+            buffer,
+            format="png",
+            dpi=150,
+            bbox_inches="tight"
+        )
+        buffer.seek(0)
+
+        st.image(
+            buffer,
             use_container_width=True
         )
-    st.write("UKURAN FIGURE:", fig.get_size_inches())
-    st.write("UKURAN CANVAS:", fig.canvas.get_width_height())
+
     plt.close(fig)
