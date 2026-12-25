@@ -311,6 +311,8 @@ with tab3:
     st.markdown("---")
 
     algoritma_cm = st.selectbox("Pilih Model", list(confusion_data.keys()), key="pilih_confusion")
+    st.write("Tipe CM:", type(cm))
+    st.write("Isi CM:", cm)
     cm = confusion_data[algoritma_cm]
     tampilkan_confusion_matrix_chart(cm, algoritma_cm)
     st.markdown("---")
