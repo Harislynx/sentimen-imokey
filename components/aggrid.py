@@ -253,6 +253,45 @@ def tampilkan_tabel(df, height=400, key=None, compact=False, auto_height=True):
             autoHeight=True,
         )
 
+    # ============================================
+    # Tabel Evaluasi Model
+    # ============================================
+
+    if "Model" in df.columns:
+        gb.configure_column(
+            "Model",
+            flex=1,
+            minWidth=140,
+            wrapText=True,
+            autoHeight=True,
+        )
+
+    if "Precision" in df.columns:
+        gb.configure_column(
+            "Precision",
+            flex=1,
+            minWidth=140,
+            wrapText=True,
+            autoHeight=True,
+        )
+
+    if "Recall" in df.columns:
+        gb.configure_column(
+            "Recall",
+            flex=1,
+            minWidth=140,
+            wrapText=True,
+            autoHeight=True,
+        )
+
+    if "F1-Score" in df.columns:
+        gb.configure_column(
+            "F1-Score",
+            flex=1,
+            minWidth=140,
+            wrapText=True,
+            autoHeight=True,
+        )
 
     # ============================================
     # Tabel Evaluasi Model
