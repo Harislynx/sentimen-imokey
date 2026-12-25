@@ -516,7 +516,7 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
             "#4151E6"
         ]
     )
-    cm = cm.astype(int)
+
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
         display_labels=["Negative", "Positive"]
@@ -611,20 +611,10 @@ def tampilkan_confusion_matrix_chart(cm, algoritma_cm):
     )
 
     with st.container(key=container_key):
-
-        import io
-
-        buffer = io.BytesIO()
-        fig.savefig(
-            buffer,
-            format="png",
-            dpi=150,
-            bbox_inches="tight"
-        )
-        buffer.seek(0)
-        st.image(
-            buffer.getvalue(),
+        st.pyplot(
+            fig,
+            clear_figure=False,
             use_container_width=True
         )
 
-        plt.close(fig)
+    plt.close(fig)
