@@ -356,6 +356,7 @@ with tab4:
     st.write("### Classification Report")
     if algoritma in classification_data:
         report_df = buat_classification_report_df(classification_data, algoritma)
+        report_df = report_df.round(2)
         tampilkan_tabel(report_df, height=228, key="classification_report_table", compact=True)
         csv = report_df.to_csv(index=False).encode("utf-8-sig")
         st.download_button("📥 Download Classification Report", data=csv, 
