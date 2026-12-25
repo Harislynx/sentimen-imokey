@@ -312,6 +312,9 @@ with tab3:
 
     algoritma_cm = st.selectbox("Pilih Model", list(confusion_data.keys()), key="pilih_confusion")
     cm = confusion_data[algoritma_cm]
+    # DIAGNOSTIK
+    st.write("Tipe CM:", type(cm))
+    st.write("Isi CM:", cm)
     tampilkan_confusion_matrix_chart(cm, algoritma_cm)
     st.markdown("---")
 
