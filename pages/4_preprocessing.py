@@ -10,7 +10,7 @@ from Sastrawi.StopWordRemover.StopWordRemoverFactory import (
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 from components.aggrid import tampilkan_tabel
 
-st.title("⚙️ Preprocessing")
+st.title("Preprocessing")
 st.caption("Melakukan normalisasi teks, tokenisasi, stopword removal, dan stemming untuk menghasilkan data yang siap dianalisis.")
 st.divider()
 
@@ -69,19 +69,19 @@ if jalankan:
 
 if preprocessing_selesai:
     tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-        "📑 Memilih Kolom",
-        "🔄 Normalisasi",
-        "🚫 Stopword",
-        "🪙 Tokenisasi",
-        "🌱 Stemming",
-        "✅ Hasil Akhir"])
+        "Memilih Kolom",
+        "Normalisasi",
+        "Stopword",
+        "Tokenisasi",
+        "Stemming",
+        "Hasil Akhir"])
 
     # ======================================================
     # TAB 1
     # ======================================================
 
     with tab1:
-        st.subheader("📑 Memilih Kolom")
+        st.subheader("Memilih Kolom")
         st.markdown("""
         Tahap ini bertujuan memilih kolom **review_lower** sebagai data yang akan
         digunakan pada proses preprocessing. Kolom tersebut merupakan hasil dari
@@ -102,7 +102,7 @@ if preprocessing_selesai:
     # ======================================================
 
     with tab2:
-        st.subheader("🔄 Normalisasi")
+        st.subheader("Normalisasi")
         st.markdown("""
         Tahap normalisasi bertujuan mengubah kata-kata yang tidak baku menjadi
         kata baku agar penulisan menjadi lebih konsisten.""")
@@ -161,7 +161,7 @@ if preprocessing_selesai:
     # ======================================================
 
     with tab3:
-        st.subheader("🚫 Stopword Removal")
+        st.subheader("Stopword Removal")
         st.markdown("""
         Tahap Stopword Removal bertujuan menghapus kata-kata yang memiliki
         frekuensi kemunculan tinggi tetapi tidak memberikan informasi penting
@@ -202,7 +202,7 @@ if preprocessing_selesai:
     # ======================================================
 
     with tab4:
-        st.subheader("🪙 Tokenisasi")
+        st.subheader("Tokenisasi")
         st.markdown("""
         Tahap tokenisasi bertujuan memecah setiap kalimat menjadi kumpulan kata
         (*token*). Hasil tokenisasi digunakan sebagai dasar pada proses stemming,
@@ -228,7 +228,7 @@ if preprocessing_selesai:
     # ======================================================
 
     with tab5:
-        st.subheader("🌱 Stemming")
+        st.subheader("Stemming")
         st.markdown("""
         Tahap stemming bertujuan mengubah setiap kata menjadi bentuk dasarnya
         (*root word*) menggunakan algoritma **Sastrawi Stemmer**. Proses ini
@@ -333,7 +333,7 @@ if preprocessing_selesai:
     # ======================================================
 
     with tab6:
-        st.subheader("✅ Hasil Preprocessing")
+        st.subheader("Hasil Preprocessing")
         st.markdown("""
         Seluruh ulasan telah melalui proses normalisasi, stopword removal,
         tokenisasi, dan stemming sehingga menghasilkan representasi teks

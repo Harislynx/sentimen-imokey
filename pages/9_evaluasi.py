@@ -19,7 +19,7 @@ from utils.evaluation_utils import (
 # HEADER
 # =====================================================
 
-st.title("📊 Evaluasi Model")
+st.title("Evaluasi Model")
 st.caption("Mengevaluasi performa model menggunakan Accuracy, Precision, Recall, F1-Score, Confusion Matrix, dan Classification Report.")
 st.divider()
 
@@ -188,13 +188,13 @@ if (not confusion_data
 # =====================================================
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
-    "📑 Dataset",
-    "⚙️ Proses Evaluasi",
-    "📊 Confusion Matrix",
-    "📈 Hasil Evaluasi",
-    "📉 Perbandingan",
-    "🏆 Ranking",
-    "✅ Siap Testing",])
+    "Dataset",
+    "Proses Evaluasi",
+    "Confusion Matrix",
+    "Hasil Evaluasi",
+    "Perbandingan",
+    "Ranking",
+    "Siap Testing",])
     #"🔁 Cross Validation"
 
 # =====================================================
@@ -202,7 +202,7 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
 # =====================================================
 
 with tab1:
-    st.subheader("📑 Dataset Evaluasi")
+    st.subheader("Dataset Evaluasi")
     col1, col2, col3 = st.columns(3)
     col1.metric("Data Latih", X_train.shape[0])
     col2.metric("Data Uji", X_test.shape[0])
@@ -223,7 +223,7 @@ with tab1:
 # =====================================================
 
 with tab2:
-    st.subheader("⚙️ Proses Evaluasi Model")
+    st.subheader("Proses Evaluasi Model")
     st.markdown("""
     Evaluasi dilakukan dengan membandingkan label sentimen hasil
     prediksi model dengan label sentimen sebenarnya pada data uji.""")
@@ -300,7 +300,7 @@ with tab2:
 # =====================================================
 
 with tab3:
-    st.subheader("📊 Confusion Matrix")
+    st.subheader("Confusion Matrix")
     st.markdown("""
     Confusion Matrix digunakan untuk melihat distribusi prediksi
     benar dan salah pada setiap kelas sentimen.""")
@@ -337,7 +337,7 @@ with tab3:
 # =====================================================
 
 with tab4:
-    st.subheader("📈 Hasil Evaluasi Model")
+    st.subheader("Hasil Evaluasi Model")
     algoritma = st.selectbox("Pilih Model", evaluation_df["Model"].tolist(), key="pilih_model_evaluasi")
     metric = ambil_metric_model(evaluation_df, algoritma)
 
@@ -392,7 +392,7 @@ with tab4:
 # =====================================================
 
 with tab5:
-    st.subheader("📉 Perbandingan Model")
+    st.subheader("Perbandingan Model")
     st.markdown("""
     Perbandingan dilakukan berdasarkan Accuracy,
     Precision, Recall, dan F1-Score.""")
@@ -414,7 +414,7 @@ with tab5:
 # =====================================================
 
 with tab6:
-    st.subheader("🏆 Ranking Model")
+    st.subheader("Ranking Model")
     st.markdown("""
     Ranking model ditentukan berdasarkan **F1-Score**
     sebagai metrik utama.
@@ -450,7 +450,7 @@ with tab6:
 # =====================================================
 
 with tab7:
-    st.subheader("✅ Model Siap Testing")
+    st.subheader("Model Siap Testing")
     terbaik = ranking_df.iloc[0]
     col1, col2 = st.columns(2)
     col1.metric("Model Terbaik", terbaik["Model"])

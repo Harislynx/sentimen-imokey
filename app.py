@@ -400,43 +400,43 @@ pg = st.navigation([
 
     st.Page("pages/1_home.py",
             title="Home",
-            icon="🏠"),
+            icon=""),
 
     st.Page("pages/2_upload_dataset.py",
             title="Upload Dataset",
-            icon="📂"),
+            icon=""),
 
     st.Page("pages/3_cleaning_data.py",
             title="Cleaning Data",
-            icon="🧹"),
+            icon=""),
 
     st.Page("pages/4_preprocessing.py",
             title="Preprocessing",
-            icon="⚙️"),
+            icon=""),
 
     st.Page("pages/5_labeling.py",
             title="Labeling",
-            icon="🏷️"),
+            icon=""),
 
     st.Page("pages/6_split_data.py",
             title="Split Data",
-            icon="✂️"),
+            icon=""),
 
     st.Page("pages/7_tf-idf.py",
             title="TF-IDF",
-            icon="📝"),
+            icon=""),
 
     st.Page("pages/8_pelatihan_model.py",
             title="Pelatihan Model",
-            icon="🧠"),
+            icon=""),
 
     st.Page("pages/9_evaluasi.py",
             title="Evaluasi",
-            icon="📊"),
+            icon=""),
 
     st.Page("pages/10_testing_model.py",
             title="Testing Model",
-            icon="🧪"),
+            icon=""),
 
 ])
 

@@ -9,7 +9,7 @@ from st_aggrid import (
     JsCode,
 )
 
-st.title("🏷️ Labeling Sentimen")
+st.title("Labeling Sentimen")
 st.caption("Memberikan label sentimen pada setiap ulasan sebagai kelas target yang digunakan dalam proses pelatihan model.")
 st.divider()
 
@@ -84,19 +84,19 @@ if jalankan:
     status.info("Melakukan pelabelan sentimen...")
 if labeling_selesai:
     tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-        "📑 Memilih Kolom",
-        "🏷️ Lexicon Labeling",
-        "✏️ Koreksi Manual",
-        "🗑️ Hapus Netral",
-        "📊 Distribusi Label",
-        "✅ Hasil Akhir"])
+        "Memilih Kolom",
+        "Lexicon Labeling",
+        "Koreksi Manual",
+        "Hapus Netral",
+        "Distribusi Label",
+        "Hasil Akhir"])
 
     # ======================================================
     # TAB 1
     # ======================================================
 
     with tab1:
-        st.subheader("📑 Dataset yang Digunakan")
+        st.subheader("Dataset yang Digunakan")
         st.markdown("""
         Mnggunakan kolom **review_stemming** sebagai data masukan
         untuk proses pelabelan sentimen. Kolom tersebut merupakan hasil akhir
@@ -116,7 +116,7 @@ if labeling_selesai:
     # ======================================================
 
     with tab2:
-        st.subheader("🏷️ Lexicon Based Labeling")
+        st.subheader("Lexicon Based Labeling")
         st.markdown("""
         Label sentimen secara otomatis menggunakan metode
         **Lexicon Based Sentiment Analysis** dengan kamus **InSet (Indonesian
@@ -126,13 +126,13 @@ if labeling_selesai:
         st.markdown("---")
 
         if "Sentiment" not in dl.columns:
-            status.info("📖 Membaca Kamus Lexicon...")
+            status.info("Membaca Kamus Lexicon...")
             positive_lexicon = set(
                 pd.read_csv("InSet-master/positive.tsv",sep="\t",header=None)[0])
             negative_lexicon = set(
                 pd.read_csv("InSet-master/negative.tsv",sep="\t",header=None)[0])
 
-            status.info("🏷️ Melakukan Labeling...")
+            status.info("Melakukan Labeling...")
             def determine_sentiment(text):
                 positive = sum(
                     word in positive_lexicon
@@ -167,7 +167,7 @@ if labeling_selesai:
     # ======================================================
 
     with tab3:
-        st.subheader("✏️ Koreksi Manual")
+        st.subheader("Koreksi Manual")
         st.markdown("""
         Memperbaiki hasil pelabelan otomatis yang masih
         kurang sesuai dengan konteks kalimat. Koreksi dilakukan secara manual
@@ -200,7 +200,7 @@ if labeling_selesai:
     # ======================================================
 
     with tab4:
-        st.subheader("🗑️ Hapus Data Netral")
+        st.subheader("Hapus Data Netral")
 
         st.markdown("""
         Menghapus seluruh data yang memiliki label **Neutral**.
@@ -236,7 +236,7 @@ if labeling_selesai:
     # ======================================================
 
     with tab5:
-        st.subheader("📊 Distribusi Label")
+        st.subheader("Distribusi Label")
         st.markdown("""
         Menampilkan jumlah data pada setiap kelas sentimen setelah
         proses pelabelan dan penghapusan data netral. Distribusi label digunakan
@@ -278,7 +278,7 @@ if labeling_selesai:
     # ======================================================
 
     with tab6:
-        st.subheader("✅ Hasil Akhir")
+        st.subheader("Hasil Akhir")
         st.markdown("""
         Dataset telah memiliki label **Positive** dan **Negative** sehingga 
         siap digunakan pada proses **Split Data** sebagai tahap selanjutnya 

@@ -21,7 +21,7 @@ from kamus.normalisasi import norm
 # HEADER
 # =====================================================
 
-st.title("🧪 Testing Model")
+st.title("Testing Model")
 st.caption(
     "Menguji model menggunakan ulasan baru untuk mengetahui "
     "hasil klasifikasi sentimen secara langsung."
@@ -280,7 +280,7 @@ st.markdown("---")
 # RAW DATA ULASAN SEBELUM CLEANING
 # ======================================================
 
-st.subheader("📋 Raw Data Ulasan")
+st.subheader("Raw Data Ulasan")
 
 dataset_raw = st.session_state.get("dataset")
 
@@ -312,7 +312,7 @@ if (
     )
 
     if st.button(
-        "📋 Gunakan Ulasan Terpilih",
+        "Gunakan Ulasan Terpilih",
         use_container_width=True,
         key="gunakan_raw_review"
     ):

@@ -18,7 +18,7 @@ from utils.prediction_utils import (
 # HEADER
 # =====================================================
 
-st.title("🧠 Pelatihan Model")
+st.title("Pelatihan Model")
 st.caption(
     "Melatih model klasifikasi dan melakukan prediksi "
     "secara otomatis menggunakan data uji."
@@ -286,11 +286,11 @@ prediction_summary = prediction_result["prediction_summary"]
 # =====================================================
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📑 Dataset",
-    "⚙️ Proses Pelatihan",
-    "🧠 Parameter Model",
-    "📊 Hasil Prediksi",
-    "✅ Model Siap Dievaluasi"
+    "Dataset",
+    "Proses Pelatihan",
+    "Parameter Model",
+    "Hasil Prediksi",
+    "Model Siap Dievaluasi"
 ])
 
 # =====================================================
@@ -299,7 +299,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 
 with tab1:
 
-    st.subheader("📑 Dataset Hasil TF-IDF")
+    st.subheader("Dataset Hasil TF-IDF")
 
     col1, col2, col3 = st.columns(3)
 
@@ -328,7 +328,7 @@ with tab1:
 
 with tab2:
 
-    st.subheader("⚙️ Proses Pelatihan dan Prediksi")
+    st.subheader("Proses Pelatihan dan Prediksi")
 
     st.write("""
     Empat algoritma Machine Learning dilatih menggunakan
@@ -381,7 +381,7 @@ with tab2:
 
 with tab3:
 
-    st.subheader("🧠 Parameter Model")
+    st.subheader("Parameter Model")
 
     st.write("""
     Parameter berikut merupakan konfigurasi algoritma
@@ -428,7 +428,7 @@ KNeighborsClassifier(
 
 with tab4:
 
-    st.subheader("📊 Hasil Prediksi")
+    st.subheader("Hasil Prediksi")
 
     st.write("""
     Hasil prediksi diperoleh dengan menggunakan model
@@ -504,7 +504,7 @@ with tab4:
 
 with tab5:
 
-    st.subheader("✅ Model Siap Dievaluasi")
+    st.subheader("Model Siap Dievaluasi")
 
     st.write("""
     Seluruh proses pelatihan dan prediksi telah selesai.

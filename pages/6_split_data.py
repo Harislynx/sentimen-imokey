@@ -21,7 +21,7 @@ LABEL_COLUMN = "Sentiment"
 # HEADER
 # =====================================================
 
-st.title("✂️ Split Data")
+st.title("Split Data")
 st.caption(
     "Membagi dataset menjadi data latih dan data uji "
     "berdasarkan rasio yang telah ditentukan sebelum "
@@ -153,7 +153,7 @@ else:
 # PREVIEW DATASET
 # =====================================================
 
-st.subheader("📑 Preview Dataset")
+st.subheader("Preview Dataset")
 col1, col2, col3 = st.columns(3)
 col1.metric("Jumlah Data", len(data_split))
 col2.metric("Jumlah Kelas", data_split[LABEL_COLUMN].nunique())
@@ -313,11 +313,11 @@ csv_split = (split_download.to_csv(index=False).encode("utf-8-sig"))
 # =====================================================
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📑 Dataset",
-    "⚙️ Proses Split",
-    "📊 Distribusi Data",
-    "📈 Data Latih & Data Uji",
-    "✅ Dataset Siap TF-IDF"
+    "Dataset",
+    "Proses Split",
+    "Distribusi Data",
+    "Data Latih & Data Uji",
+    "Dataset Siap TF-IDF"
 ])
 
 # =====================================================
@@ -325,7 +325,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # =====================================================
 
 with tab1:
-    st.subheader("📑 Dataset Hasil Labeling")
+    st.subheader("Dataset Hasil Labeling")
     st.markdown("""
     Dataset hasil labeling digunakan sebagai input
     untuk proses pembagian data menjadi **data latih**
@@ -349,7 +349,7 @@ with tab1:
 # =====================================================
 
 with tab2:
-    st.subheader("⚙️ Proses Split Data")
+    st.subheader("Proses Split Data")
     st.markdown("""
     Dataset dibagi menggunakan metode **Train-Test Split**
     dengan rasio **80% data latih dan 20% data uji**.
@@ -385,7 +385,7 @@ with tab2:
 # =====================================================
 
 with tab3:
-    st.subheader("📊 Distribusi Data")
+    st.subheader("Distribusi Data")
     st.markdown("""
     Distribusi menunjukkan jumlah data setiap kelas
     sentimen pada data latih dan data uji.
@@ -402,7 +402,7 @@ with tab3:
 # =====================================================
 
 with tab4:
-    st.subheader("📈 Hasil Split Data")
+    st.subheader("Hasil Split Data")
     st.markdown("""
     Berikut merupakan hasil pembagian dataset menjadi
     data latih dan data uji.
@@ -425,7 +425,7 @@ with tab4:
 # =====================================================
 
 with tab5:
-    st.subheader("✅ Dataset Siap TF-IDF")
+    st.subheader("Dataset Siap TF-IDF")
     st.markdown("""
     Data latih dan data uji telah terbentuk dan siap
     digunakan pada tahap **TF-IDF**.

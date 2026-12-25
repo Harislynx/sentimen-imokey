@@ -14,7 +14,7 @@ from utils.tfidf_utils import (
 # HEADER
 # ======================================================
 
-st.title("📝 TF-IDF")
+st.title("TF-IDF")
 st.caption(
     "Mengubah data teks menjadi representasi numerik menggunakan "
     "Term Frequency–Inverse Document Frequency (TF-IDF).")
@@ -231,19 +231,19 @@ if tfidf_selesai:
     # ==================================================
 
     tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-        "📑 Dataset",
-        "⚙️ Proses TF-IDF",
-        "📚 Vocabulary",
-        "📊 Hasil TF-IDF",
-        "📈 Visualisasi TF-IDF",
-        "✅ Dataset Siap Klasifikasi"])
+        "Dataset",
+        "Proses TF-IDF",
+        "Vocabulary",
+        "Hasil TF-IDF",
+        "Visualisasi TF-IDF",
+        "Dataset Siap Klasifikasi"])
 
     # ==================================================
     # TAB 1
     # ==================================================
 
     with tab1:
-        st.subheader("📑 Dataset untuk TF-IDF")
+        st.subheader("Dataset untuk TF-IDF")
         st.markdown("""
         Data latih dan data uji berasal dari proses **Split Data**.
         Data latih digunakan untuk membentuk vocabulary dan menghitung
@@ -280,7 +280,7 @@ if tfidf_selesai:
     # ==================================================
 
     with tab2:
-        st.subheader("⚙️ Proses Pembobotan TF-IDF")
+        st.subheader("Proses Pembobotan TF-IDF")
         st.write("""
         TF-IDF digunakan untuk mengubah data teks menjadi
         representasi numerik berdasarkan tingkat kepentingan
@@ -381,7 +381,7 @@ if tfidf_selesai:
     # ==================================================
 
     with tab3:
-        st.subheader("📚 Vocabulary TF-IDF")
+        st.subheader("Vocabulary TF-IDF")
         st.markdown("""
         Vocabulary merupakan kumpulan term yang diperoleh dari
         data latih dan digunakan sebagai dasar pembentukan fitur TF-IDF.""")
@@ -405,7 +405,7 @@ if tfidf_selesai:
     # ==================================================
 
     with tab4:
-        st.subheader("📊 Hasil Pembobotan TF-IDF")
+        st.subheader("Hasil Pembobotan TF-IDF")
         st.markdown("""
         Hasil pembobotan TF-IDF merepresentasikan setiap dokumen
         dalam bentuk vektor numerik berdasarkan vocabulary yang
@@ -417,7 +417,7 @@ if tfidf_selesai:
         # DATA LATIH
         # ----------------------------------------------
 
-        st.write("### 📚 Data Latih")
+        st.write("### Data Latih")
         train_tfidf = buat_preview_matrix(X_train, feature_names, y_train)
         tampilkan_tabel(train_tfidf.head(50), height=450, key="tfidf_training", compact=True)
         csv_train = train_tfidf.to_csv(index=False).encode("utf-8-sig")
@@ -429,7 +429,7 @@ if tfidf_selesai:
         # DATA UJI
         # ----------------------------------------------
 
-        st.write("### 🧪 Data Uji")
+        st.write("### Data Uji")
         test_tfidf = buat_preview_matrix(X_test, feature_names, y_test)
         tampilkan_tabel(test_tfidf.head(50), height=450, key="tfidf_testing", compact=True)
         csv_test = test_tfidf.to_csv(index=False).encode("utf-8-sig")
@@ -445,7 +445,7 @@ if tfidf_selesai:
     # ==================================================
 
     with tab5:
-        st.subheader("📈 Visualisasi TF-IDF")
+        st.subheader("Visualisasi TF-IDF")
         st.markdown("""
         Visualisasi menampilkan term dengan bobot TF-IDF rata-rata
         tertinggi pada data latih.""")
@@ -475,7 +475,7 @@ if tfidf_selesai:
     # ==================================================
 
     with tab6:
-        st.subheader("✅ Dataset Siap Klasifikasi")
+        st.subheader("Dataset Siap Klasifikasi")
         st.markdown("""
         Data telah berhasil diubah menjadi representasi numerik
         menggunakan TF-IDF dan siap digunakan pada tahap
