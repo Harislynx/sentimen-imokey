@@ -304,7 +304,6 @@ with tab3:
     st.markdown("""
     Confusion Matrix digunakan untuk melihat distribusi prediksi
     benar dan salah pada setiap kelas sentimen.""")
-    st.markdown("---")
 
     algoritma_cm = st.selectbox("Pilih Model", list(confusion_data.keys()), key="pilih_confusion")
     cm = confusion_data[algoritma_cm]
