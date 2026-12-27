@@ -162,7 +162,7 @@ if labeling_selesai:
                 elif negative > positive:
                     return "Negative"
                 else:
-                    return "Neutral"
+                    return None
 
             hasil = []
             total = len(dl)
