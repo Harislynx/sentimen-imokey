@@ -109,7 +109,7 @@ if labeling_selesai:
         col1, col2 = st.columns(2)
         col1.metric("Jumlah Data", len(tampil))
         col2.metric("Jumlah Kolom", len(tampil.columns))
-        tampilkan_tabel(tampil, height=600, key="data_label")
+        tampilkan_tabel(tampil, height=650, key="data_label")
 
     # ======================================================
     # TAB 2
