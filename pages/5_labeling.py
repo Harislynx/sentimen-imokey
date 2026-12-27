@@ -162,7 +162,7 @@ if labeling_selesai:
                 elif negative > positive:
                     return "Negative"
                 else:
-                    return None
+                    return "Neutral"
 
             hasil = []
             total = len(dl)
@@ -261,8 +261,8 @@ if labeling_selesai:
             st.stop()
 
         sebelum = len(dl_before)
-        netral = dl_before["Sentiment"].isna().sum()
-        dl_final = dl_before.dropna(subset=["Sentiment"])
+        netral = (dl_before["Sentiment"] == "Neutral").sum()
+        dl_final = dl_before[dl_before["Sentiment"] != "Neutral"].copy()
         sesudah = len(dl_final)
 
         col1, col2, col3 = st.columns(3)
