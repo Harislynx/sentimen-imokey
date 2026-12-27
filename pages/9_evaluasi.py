@@ -343,10 +343,10 @@ with tab4:
 
     col1, col2 = st.columns(2)
     col3, col4 = st.columns(2)
-    col1.metric("Accuracy", f"{metric['Accuracy']:.2f}")
-    col2.metric("Precision", f"{metric['Precision']:.2f}")
-    col3.metric("Recall", f"{metric['Recall']:.2f}")
-    col4.metric("F1-Score", f"{metric['F1-Score']:.2f}")
+    col1.metric("Accuracy", f"{metric['Accuracy']:.6f}")
+    col2.metric("Precision", f"{metric['Precision']:.6f}")
+    col3.metric("Recall", f"{metric['Recall']:.6f}")
+    col4.metric("F1-Score", f"{metric['F1-Score']:.6f}")
     st.markdown("---")
 
     # =================================================
@@ -435,10 +435,10 @@ with tab6:
 
     **{terbaik['Model']}**
 
-    - F1-Score: **{terbaik['F1-Score']:.2f}**
-    - Accuracy: **{terbaik['Accuracy']:.2f}**
-    - Precision: **{terbaik['Precision']:.2f}**
-    - Recall: **{terbaik['Recall']:.2f}**""")
+    - F1-Score: **{terbaik['F1-Score']:.6f}**
+    - Accuracy: **{terbaik['Accuracy']:.6f}**
+    - Precision: **{terbaik['Precision']:.6f}**
+    - Recall: **{terbaik['Recall']:.6f}**""")
     st.markdown("---")
 
     csv = ranking_df.to_csv(index=False).encode("utf-8-sig")
@@ -454,7 +454,7 @@ with tab7:
     terbaik = ranking_df.iloc[0]
     col1, col2 = st.columns(2)
     col1.metric("Model Terbaik", terbaik["Model"])
-    col2.metric("F1-Score", f"{terbaik['F1-Score']:.2f}")
+    col2.metric("F1-Score", f"{terbaik['F1-Score']:.6f}")
     st.markdown("---")
 
     ringkasan_akhir = buat_ringkasan_akhir(evaluation_df, ranking_df)
