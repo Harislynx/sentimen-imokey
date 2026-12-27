@@ -189,6 +189,19 @@ if labeling_selesai:
             key="prev_lex_label"
         )
 
+        # Download hasil Lexicon Labeling
+        csv_lexicon = dl[
+            ["review_stemming", "Sentiment_Lexicon"]
+        ].to_csv(index=False).encode("utf-8-sig")
+
+        st.download_button(
+            label="⬇️ Download Hasil Lexicon Labeling",
+            data=csv_lexicon,
+            file_name="hasil_lexicon_labeling.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
         st.markdown("---")
 
         csv = dl.to_csv(index=False).encode("utf-8-sig")
