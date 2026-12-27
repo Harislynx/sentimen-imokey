@@ -221,7 +221,16 @@ if labeling_selesai:
                 dl.loc[negative_index, "Sentiment"] = "Negative"
                 st.session_state["labeling_before_drop"] = dl.copy()
             st.write(f"{len(negative_index)} data berhasil dikoreksi menjadi Negative.")
-            tampilkan_tabel(dl.loc[negative_index, ["review_stemming", "Sentiment"]], height=450, key="prev_manual")
+            
+            tampilkan_tabel(
+                dl.loc[
+                    negative_index,
+                    ["review_stemming", "Sentiment_Lexicon", "Sentiment"]
+                ],
+                height=450,
+                key="prev_manual"
+            )
+
         else:
             st.warning("Silakan lakukan Lexicon Labeling terlebih dahulu.")
         st.markdown("---")
