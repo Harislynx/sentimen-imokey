@@ -162,7 +162,7 @@ if labeling_selesai:
                 elif negative > positive:
                     return "Negative"
                 else:
-                    return None
+                    return "Neutral"
 
             hasil = []
             total = len(dl)
@@ -184,7 +184,7 @@ if labeling_selesai:
             dl["Sentiment"] = dl["Sentiment_Lexicon"].copy()
 
         tampilkan_tabel(
-            dl[["review_stemming", "Sentiment_Lexicon", "Sentiment"]],
+            dl[["review_stemming", "Sentiment_Lexicon"]],
             height=650,
             key="prev_lex_label"
         )
