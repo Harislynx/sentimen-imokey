@@ -125,21 +125,37 @@ if labeling_selesai:
         """)
         st.markdown("---")
 
-        if "Sentiment" not in dl.columns:
+        if "Sentiment_Lexicon" not in dl.columns:
             status.info("Membaca Kamus Lexicon...")
+
             positive_lexicon = set(
-                pd.read_csv("InSet-master/positive.tsv",sep="\t",header=None)[0])
+                pd.read_csv(
+                    "InSet-master/positive.tsv",
+                    sep="\t",
+                    header=None
+                )[0]
+            )
+
             negative_lexicon = set(
-                pd.read_csv("InSet-master/negative.tsv",sep="\t",header=None)[0])
+                pd.read_csv(
+                    "InSet-master/negative.tsv",
+                    sep="\t",
+                    header=None
+                )[0]
+            )
 
             status.info("Melakukan Labeling...")
+
             def determine_sentiment(text):
                 positive = sum(
                     word in positive_lexicon
-                    for word in text.split())
+                    for word in str(text).split()
+                )
+
                 negative = sum(
                     word in negative_lexicon
-                    for word in text.split())
+                    for word in str(text).split()
+                )
 
                 if positive > negative:
                     return "Positive"
@@ -150,14 +166,29 @@ if labeling_selesai:
 
             hasil = []
             total = len(dl)
+
             for i, text in enumerate(dl["review_stemming"]):
                 hasil.append(determine_sentiment(text))
+
                 if i % 20 == 0 or i == total - 1:
                     status.info(f"Memproses {i+1}/{total}")
 
-            dl["Sentiment"] = hasil
+            # Menyimpan hasil asli Lexicon
+            dl["Sentiment_Lexicon"] = hasil
+
             status.success("✅ Lexicon Labeling selesai.")
-        tampilkan_tabel(dl[["review_stemming", "Sentiment"]], height=650, key="prev_lex_label")
+
+        # Membuat kolom hasil koreksi manual
+        # hanya jika belum tersedia
+        if "Sentiment" not in dl.columns:
+            dl["Sentiment"] = dl["Sentiment_Lexicon"].copy()
+
+        tampilkan_tabel(
+            dl[["review_stemming", "Sentiment_Lexicon", "Sentiment"]],
+            height=650,
+            key="prev_lex_label"
+        )
+
         st.markdown("---")
 
         csv = dl.to_csv(index=False).encode("utf-8-sig")
