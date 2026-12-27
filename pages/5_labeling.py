@@ -321,7 +321,10 @@ if labeling_selesai:
     # ======================================================
 
     if jalankan:
-        dl_final = st.session_state["labeling_before_drop"].dropna(subset=["Sentiment"])
+        dl_final = st.session_state["labeling_before_drop"].copy()
+
+        # Menghapus data Neutral
+        dl_final = dl_final[dl_final["Sentiment"] != "Neutral"].copy()
         st.session_state["labeling"] = dl_final.copy()
         st.session_state["labeling_result"] = dl_final.copy()
         status.success("✅ Labeling berhasil dilakukan.")
