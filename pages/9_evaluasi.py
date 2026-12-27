@@ -356,7 +356,7 @@ with tab4:
     st.write("### Classification Report")
     if algoritma in classification_data:
         report_df = buat_classification_report_df(classification_data, algoritma)
-        report_df = report_df.round(2)
+        report_df = report_df
         tampilkan_tabel(report_df, height=228, key="classification_report_table", compact=True)
         csv = report_df.to_csv(index=False).encode("utf-8-sig")
         st.download_button("📥 Download Classification Report", data=csv, 
@@ -398,7 +398,7 @@ with tab5:
     Precision, Recall, dan F1-Score.""")
     st.markdown("---")
 
-    tampilkan_tabel(evaluation_df.round(2), height=196, key="evaluasi_model", compact=True)
+    tampilkan_tabel(evaluation_df, height=196, key="evaluasi_model", compact=True)
     st.markdown("---")
 
     st.write("### Grafik Perbandingan Performa Model")
@@ -425,7 +425,7 @@ with tab6:
     tie breaker.""")
     st.markdown("---")
 
-    tampilkan_tabel(ranking_df.round(2), height=196, key="ranking_model", compact=True)
+    tampilkan_tabel(ranking_df, height=196, key="ranking_model", compact=True)
     st.markdown("---")
 
     terbaik = ranking_df.iloc[0]
