@@ -109,7 +109,7 @@ if labeling_selesai:
         col1, col2 = st.columns(2)
         col1.metric("Jumlah Data", len(tampil))
         col2.metric("Jumlah Kolom", len(tampil.columns))
-        tampilkan_tabel(tampil, height=650, key="data_label")
+        tampilkan_tabel(tampil, height=450, key="data_label")
 
     # ======================================================
     # TAB 2
@@ -157,7 +157,7 @@ if labeling_selesai:
 
             dl["Sentiment"] = hasil
             status.success("✅ Lexicon Labeling selesai.")
-        tampilkan_tabel(dl[["review_stemming", "Sentiment"]], height=450, key="prev_lex_label")
+        tampilkan_tabel(dl[["review_stemming", "Sentiment"]], height=650, key="prev_lex_label")
         st.markdown("---")
 
         csv = dl.to_csv(index=False).encode("utf-8-sig")
