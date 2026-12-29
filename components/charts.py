@@ -153,7 +153,7 @@ def tampilkan_grafik_tfidf(
                     alt.Tooltip(
                         "Weight:Q",
                         title="Bobot TF-IDF",
-                        format=".6f"
+                        format=".3f"
                     )
                 ]
             )
@@ -182,7 +182,7 @@ def tampilkan_grafik_tfidf(
                 ),
                 text=alt.Text(
                     "Weight:Q",
-                    format=".4f"
+                    format=".3f"
                 )
             )
         )
