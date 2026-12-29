@@ -298,8 +298,14 @@ if tfidf_selesai:
             overflow: hidden !important;
             background-color: #FFFFFF !important;
         }
+
         div[data-testid="stCode"] pre {
             background-color: #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        div[data-testid="stCode"] code {
+            color: #000000 !important;
         }
         </style>
         """, unsafe_allow_html=True)
