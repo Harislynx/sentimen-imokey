@@ -296,10 +296,14 @@ if tfidf_selesai:
             border: 2px solid #5B4641 !important;
             border-radius: 12px !important;
             overflow: hidden !important;
-            background-color: #FFFFFF !important;
         }
+
         div[data-testid="stCode"] pre {
-            background-color: #FFFFFF !important;
+            background-color: #FFF9DC !important;
+        }
+
+        div[data-testid="stCode"] code {
+            color: #5B4641 !important;
         }
         </style>
         """, unsafe_allow_html=True)
