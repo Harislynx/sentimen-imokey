@@ -107,7 +107,7 @@ def buat_preview_matrix(
         "Sentiment",
         sentiment.iloc[:jumlah].values
     )
-
+    df = df.round(3)
     return df
 
 
