@@ -90,32 +90,62 @@ def buat_ringkasan(
 # PREVIEW MATRIX
 # ======================================================
 
-def buat_preview_matrix(
+
+# ======================================================
+# PREVIEW MATRIX TRANSPOSE
+# ======================================================
+
+def buat_preview_matrix_transpose(
     matrix,
     feature_names,
-    sentiment,
-    jumlah=20
+    jumlah_dokumen=10,
+    jumlah_term=15
 ):
+    """
+    Membuat preview matriks TF-IDF dengan:
+    - Baris sebagai term
+    - Kolom sebagai dokumen
+    """
 
-    df = pd.DataFrame(
+    # Membatasi jumlah dokumen
+    n_docs = min(jumlah_dokumen, matrix.shape[0])
+    matrix_sample = matrix[:n_docs, :]
 
-        matrix[:jumlah].toarray(),
+    # Menghitung total bobot setiap term
+    total_weight = matrix_sample.sum(axis=0).A1
 
-        columns=feature_names
+    # Memilih term dengan total bobot tertinggi
+    n_terms = min(jumlah_term, matrix.shape[1])
 
+    selected_indices = total_weight.argsort()[::-1][:n_terms]
+
+    # Mengubah orientasi matriks
+    preview_matrix = (
+        matrix_sample[:, selected_indices]
+        .T
+        .toarray()
     )
 
+    # Membuat nama kolom dokumen
+    kolom_dokumen = [
+        f"Dokumen {i + 1}" for i in range(n_docs)
+    ]
+
+    # Membentuk DataFrame
+    df = pd.DataFrame(
+        preview_matrix,
+        columns=kolom_dokumen
+    )
+
+    # Menambahkan nama term
     df.insert(
-
         0,
-
-        "Sentiment",
-
-        sentiment.iloc[:jumlah].values
-
+        "Term",
+        feature_names[selected_indices]
     )
 
     return df
+
 
 
 # ======================================================

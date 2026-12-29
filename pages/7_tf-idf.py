@@ -8,6 +8,7 @@ from utils.tfidf_utils import (
     proses_tfidf,
     buat_ringkasan,
     buat_preview_matrix,
+    buat_preview_matrix_transpose,
     buat_top_tfidf)
 
 # ======================================================
@@ -400,6 +401,7 @@ if tfidf_selesai:
         st.download_button("📥 Download Vocabulary", data=csv_vocab,
             file_name="vocabulary_tfidf.csv",mime="text/csv", use_container_width=True)
 
+
     # ==================================================
     # TAB 4
     # ==================================================
@@ -407,9 +409,10 @@ if tfidf_selesai:
     with tab4:
         st.subheader("Hasil Pembobotan TF-IDF")
         st.markdown("""
-        Hasil pembobotan TF-IDF merepresentasikan setiap dokumen
-        dalam bentuk vektor numerik berdasarkan vocabulary yang
-        dibentuk dari data latih.
+        Hasil pembobotan TF-IDF ditampilkan dalam bentuk matriks.
+        Setiap baris menunjukkan term, sedangkan setiap kolom
+        menunjukkan dokumen. Nilai pada matriks merupakan bobot
+        TF-IDF dari setiap term pada masing-masing dokumen.
         """)
         st.markdown("---")
 
@@ -417,28 +420,76 @@ if tfidf_selesai:
         # DATA LATIH
         # ----------------------------------------------
 
-        st.write("### Data Latih")
-        train_tfidf = buat_preview_matrix(X_train, feature_names, y_train)
-        tampilkan_tabel(train_tfidf.head(50), height=450, key="tfidf_training", compact=True)
-        csv_train = train_tfidf.to_csv(index=False).encode("utf-8-sig")
-        st.download_button("📥 Download Preview TF-IDF Data Latih", data=csv_train,
-            file_name="tfidf_training_preview.csv", mime="text/csv", use_container_width=True)
+        st.write("### Matriks TF-IDF Data Latih")
+
+        train_tfidf = buat_preview_matrix_transpose(
+            X_train,
+            feature_names,
+            jumlah_dokumen=10,
+            jumlah_term=15
+        )
+
+        tampilkan_tabel(
+            train_tfidf,
+            height=450,
+            key="tfidf_training_matrix",
+            compact=True
+        )
+
+        csv_train = train_tfidf.to_csv(
+            index=False
+        ).encode("utf-8-sig")
+
+        st.download_button(
+            "📥 Download Matriks TF-IDF Data Latih",
+            data=csv_train,
+            file_name="tfidf_training_matrix.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
         st.markdown("---")
 
         # ----------------------------------------------
         # DATA UJI
         # ----------------------------------------------
 
-        st.write("### Data Uji")
-        test_tfidf = buat_preview_matrix(X_test, feature_names, y_test)
-        tampilkan_tabel(test_tfidf.head(50), height=450, key="tfidf_testing", compact=True)
-        csv_test = test_tfidf.to_csv(index=False).encode("utf-8-sig")
-        st.download_button("📥 Download Preview TF-IDF Data Uji", data=csv_test,
-            file_name="tfidf_testing_preview.csv", mime="text/csv", use_container_width=True)
+        st.write("### Matriks TF-IDF Data Uji")
+
+        test_tfidf = buat_preview_matrix_transpose(
+            X_test,
+            feature_names,
+            jumlah_dokumen=10,
+            jumlah_term=15
+        )
+
+        tampilkan_tabel(
+            test_tfidf,
+            height=450,
+            key="tfidf_testing_matrix",
+            compact=True
+        )
+
+        csv_test = test_tfidf.to_csv(
+            index=False
+        ).encode("utf-8-sig")
+
+        st.download_button(
+            "📥 Download Matriks TF-IDF Data Uji",
+            data=csv_test,
+            file_name="tfidf_testing_matrix.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
         st.info("""
-        Tabel di atas hanya menampilkan 20 data pertama
-        agar halaman tetap ringan. Matriks TF-IDF sebenarnya
-        tetap tersimpan sebagai Sparse Matrix (CSR).""")
+        Tabel menampilkan maksimal 10 dokumen dan 15 term
+        sebagai contoh hasil pembobotan TF-IDF. Term dipilih
+        berdasarkan total bobot tertinggi pada dokumen yang
+        ditampilkan. Seluruh matriks TF-IDF tetap tersimpan
+        dalam bentuk Sparse Matrix (CSR).
+        """)
+
 
     # ==================================================
     # TAB 5
