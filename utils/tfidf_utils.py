@@ -62,33 +62,53 @@ def buat_ringkasan(
     return pd.DataFrame({
 
         "Keterangan": [
-
             "Metode Pembobotan",
             "Jumlah Data Latih",
             "Jumlah Data Uji",
             "Jumlah Vocabulary",
             "Jumlah Fitur",
             "Representasi Data"
-
         ],
 
         "Nilai": [
-
             "TF-IDF",
             X_train.shape[0],
             X_test.shape[0],
             len(feature_names),
             X_train.shape[1],
             "Sparse Matrix (CSR)"
-
         ]
 
     })
 
 
 # ======================================================
-# PREVIEW MATRIX
+# PREVIEW MATRIX TF-IDF LAMA
 # ======================================================
+
+def buat_preview_matrix(
+    matrix,
+    feature_names,
+    sentiment,
+    jumlah=20
+):
+    """
+    Menampilkan preview matriks TF-IDF
+    dengan dokumen sebagai baris dan term sebagai kolom.
+    """
+
+    df = pd.DataFrame(
+        matrix[:jumlah].toarray(),
+        columns=feature_names
+    )
+
+    df.insert(
+        0,
+        "Sentiment",
+        sentiment.iloc[:jumlah].values
+    )
+
+    return df
 
 
 # ======================================================
@@ -108,16 +128,27 @@ def buat_preview_matrix_transpose(
     """
 
     # Membatasi jumlah dokumen
-    n_docs = min(jumlah_dokumen, matrix.shape[0])
+    n_docs = min(
+        jumlah_dokumen,
+        matrix.shape[0]
+    )
+
     matrix_sample = matrix[:n_docs, :]
 
     # Menghitung total bobot setiap term
-    total_weight = matrix_sample.sum(axis=0).A1
+    total_weight = matrix_sample.sum(
+        axis=0
+    ).A1
 
     # Memilih term dengan total bobot tertinggi
-    n_terms = min(jumlah_term, matrix.shape[1])
+    n_terms = min(
+        jumlah_term,
+        matrix.shape[1]
+    )
 
-    selected_indices = total_weight.argsort()[::-1][:n_terms]
+    selected_indices = (
+        total_weight.argsort()[::-1][:n_terms]
+    )
 
     # Mengubah orientasi matriks
     preview_matrix = (
@@ -128,7 +159,8 @@ def buat_preview_matrix_transpose(
 
     # Membuat nama kolom dokumen
     kolom_dokumen = [
-        f"Dokumen {i + 1}" for i in range(n_docs)
+        f"Dokumen {i + 1}"
+        for i in range(n_docs)
     ]
 
     # Membentuk DataFrame
@@ -146,8 +178,6 @@ def buat_preview_matrix_transpose(
 
     return df
 
-
-
 # ======================================================
 # TOP TF-IDF
 # ======================================================
@@ -162,24 +192,19 @@ def buat_top_tfidf(
 
         "Term": feature_names,
 
-        "Weight": X_train.mean(axis=0).A1
+        "Weight": X_train.mean(
+            axis=0
+        ).A1
 
     })
 
     tfidf_mean = (
-
         tfidf_mean
-
         .sort_values(
-
             by="Weight",
-
             ascending=False
-
         )
-
         .reset_index(drop=True)
-
     )
 
     top = tfidf_mean.head(top_n)
