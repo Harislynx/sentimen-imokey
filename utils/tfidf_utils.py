@@ -107,7 +107,7 @@ def buat_preview_matrix(
         "Sentiment",
         sentiment.iloc[:jumlah].values
     )
-    df = df.round(3)
+
     return df
 
 
@@ -175,7 +175,7 @@ def buat_preview_matrix_transpose(
         "Term",
         feature_names[selected_indices]
     )
-
+    df = df.round(3)
     return df
 
 # ======================================================
