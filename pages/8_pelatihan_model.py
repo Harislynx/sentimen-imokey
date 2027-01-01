@@ -553,7 +553,6 @@ with tab5:
     5. Macro F1-Score
     6. Classification Report
     7. Ranking Model
-    8. Stratified 5-Fold Cross Validation
     """)
 
     st.success("✅ Seluruh model dan hasil klasifikasi siap dievaluasi.")
