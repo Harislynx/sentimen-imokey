@@ -20,7 +20,7 @@ from utils.prediction_utils import (
 
 st.title("Pelatihan Model")
 st.caption(
-    "Melatih model klasifikasi dan melakukan prediksi "
+    "Melatih model klasifikasi dan menampilkan hasil klasifikasi"
     "secara otomatis menggunakan data uji."
 )
 st.divider()
@@ -135,7 +135,7 @@ tampilkan_tabel(
 
 st.markdown("""
 Dataset hasil pembobotan TF-IDF digunakan sebagai input
-dalam proses pelatihan dan prediksi model klasifikasi.
+dalam proses pelatihan dan hasil model klasifikasi.
 
 Empat algoritma yang digunakan yaitu:
 
@@ -152,7 +152,7 @@ st.markdown("---")
 # =====================================================
 
 jalankan = st.button(
-    "▶ Jalankan Pelatihan dan Prediksi",
+    "▶ Jalankan Pelatihan",
     use_container_width=True
 )
 
@@ -226,7 +226,7 @@ if jalankan:
         # PROSES PREDIKSI OTOMATIS
         # =============================================
 
-        status.info("Melakukan prediksi pada seluruh data uji...")
+        status.info("Melakukan klasifikasi pada seluruh data uji...")
 
         hasil = proses_prediksi(
             hasil_model,
@@ -247,7 +247,7 @@ if jalankan:
         st.session_state["training_selesai"] = True
 
         status.success(
-            "✅ Pelatihan dan prediksi seluruh model berhasil."
+            "✅ Pelatihan seluruh model berhasil."
         )
 
     except Exception as e:
@@ -273,7 +273,7 @@ if (
     not isinstance(prediction_result, dict)
     or not prediction_result.get("prediction")
 ):
-    st.info("Hasil prediksi belum tersedia.")
+    st.info("Hasil klasifikasi belum tersedia.")
     st.stop()
 
 training_df = st.session_state["training_summary"]
@@ -289,7 +289,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Dataset",
     "Proses Pelatihan",
     "Parameter Model",
-    "Hasil Prediksi",
+    "Hasil Klasifikasi",
     "Model Siap Dievaluasi"
 ])
 
@@ -318,7 +318,7 @@ with tab1:
 
     st.info("""
     Data latih digunakan untuk membangun model klasifikasi.
-    Data uji digunakan untuk menghasilkan prediksi dan
+    Data uji digunakan untuk menghasilkan klasifikasi dan
     mengevaluasi kinerja masing-masing model.
     """)
 
@@ -328,12 +328,12 @@ with tab1:
 
 with tab2:
 
-    st.subheader("Proses Pelatihan dan Prediksi")
+    st.subheader("Proses Pelatihan")
 
     st.write("""
     Empat algoritma Machine Learning dilatih menggunakan
     data latih hasil TF-IDF. Model yang telah dilatih
-    kemudian digunakan untuk memprediksi sentimen pada
+    kemudian digunakan untuk menghasilkan sentimen pada
     data uji tanpa melakukan pelatihan ulang.
     """)
 
@@ -359,9 +359,7 @@ with tab2:
           ↓
        Data Uji
           ↓
-       Prediksi
-          ↓
-     Hasil Prediksi
+     Hasil Klasifikasi
     """, language="text")
 
     st.markdown("---")
@@ -373,7 +371,7 @@ with tab2:
         compact=True
     )
 
-    st.success("Seluruh model berhasil dilatih dan digunakan untuk prediksi.")
+    st.success("Seluruh model berhasil dilatih dan menghasilkan klasifikasi.")
 
 # =====================================================
 # TAB 3 - PARAMETER MODEL
@@ -423,15 +421,15 @@ KNeighborsClassifier(
     """)
 
 # =====================================================
-# TAB 4 - HASIL PREDIKSI
+# TAB 4 - HASIL KLASIFIKASI
 # =====================================================
 
 with tab4:
 
-    st.subheader("Hasil Prediksi")
+    st.subheader("Hasil Klasifikasi")
 
     st.write("""
-    Hasil prediksi diperoleh dengan menggunakan model
+    Hasil klasifikasi diperoleh dengan menggunakan model
     yang telah dilatih untuk mengklasifikasikan seluruh
     data uji ke dalam kelas sentimen.
     """)
@@ -451,8 +449,8 @@ with tab4:
     col1, col2, col3 = st.columns(3)
 
     col1.metric("Jumlah Data", len(hasil_df))
-    col2.metric("Prediksi Benar", benar)
-    col3.metric("Prediksi Salah", salah)
+    col2.metric("Hasil Benar", benar)
+    col3.metric("Hasil Salah", salah)
 
     st.markdown("---")
 
@@ -465,7 +463,7 @@ with tab4:
 
     st.markdown("---")
 
-    st.write("### Ringkasan Prediksi")
+    st.write("### Ringkasan Hasil")
 
     ringkasan_model = (
         prediction_summary[
@@ -485,7 +483,7 @@ with tab4:
     csv = hasil_df.to_csv(index=False).encode("utf-8-sig")
 
     st.download_button(
-        "📥 Download Hasil Prediksi",
+        "📥 Download Hasil Klasifikasi",
         data=csv,
         file_name=f"prediksi_{algoritma}.csv",
         mime="text/csv",
@@ -493,7 +491,7 @@ with tab4:
     )
 
     st.info("""
-    Hasil prediksi ini akan digunakan pada tahap Evaluasi Model
+    Hasil klasifikasi ini akan digunakan pada tahap Evaluasi Model
     untuk menghitung Accuracy, Precision, Recall, F1-Score,
     dan Confusion Matrix.
     """)
@@ -507,10 +505,10 @@ with tab5:
     st.subheader("Model Siap Dievaluasi")
 
     st.write("""
-    Seluruh proses pelatihan dan prediksi telah selesai.
+    Seluruh proses pelatihan dan hasilnya telah selesai.
 
     Keempat model telah dilatih menggunakan data latih
-    dan menghasilkan prediksi terhadap data uji.
+    dan menghasilkan klasifikasi terhadap data uji.
     """)
 
     st.markdown("---")
@@ -528,7 +526,7 @@ with tab5:
 
     ringkasan_model = pd.DataFrame({
         "Model": list(trained_models.keys()),
-        "Status": ["Prediksi Selesai"] * len(trained_models)
+        "Status": ["Klasifikasi Selesai"] * len(trained_models)
     })
 
     tampilkan_tabel(
@@ -543,7 +541,7 @@ with tab5:
     st.write("### Tahap Selanjutnya")
 
     st.write("""
-    Hasil prediksi seluruh model telah tersimpan dan siap
+    Hasil klasifikasi seluruh model telah tersimpan dan siap
     digunakan pada tahap Evaluasi Model.
 
     Evaluasi meliputi:
@@ -558,4 +556,4 @@ with tab5:
     8. Stratified 5-Fold Cross Validation
     """)
 
-    st.success("✅ Seluruh model dan hasil prediksi siap dievaluasi.")
+    st.success("✅ Seluruh model dan hasil klasifikasi siap dievaluasi.")
